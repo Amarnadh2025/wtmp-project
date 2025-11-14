@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <h2>Login</h2>
+  <form id="loginForm">
+    <input name="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <script>
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.email.value, password: form.password.value })
+      });
+      const data = await res.json();
+      if (data.status === 'logged in') {
+        alert('Login Success!');
+        window.location = data.user.role === 'admin' ? 'admin.html' : 'index.html';
+      } else {
+        alert('Login Failed');
+      }
+    };
+  </script>
+</body>
+</html>
